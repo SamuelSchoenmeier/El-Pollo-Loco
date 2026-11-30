@@ -1,11 +1,11 @@
 let canvas;
 let ctx;
-let character = new MovableObject();
+let world = new World();
 
 function init() {
     canvas = document.getElementById("canvas");
     ctx = canvas.getContext("2d");
     
-    console.log('My caracter is', character);
+    console.log('My caracter is', world.character);
     
 }
