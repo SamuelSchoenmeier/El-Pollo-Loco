@@ -5,7 +5,9 @@ class World {
     canvas;
     keyboard;
     camera_x = 0;
-    statusBar = new StatusBar();
+    statusBarHealth = new StatusBar();
+    statusBarCoin = new StatusBar('coin');
+    stausbarBottle = new StatusBar('bottle');
     throwAbleObject = [];
 
     constructor(canvas, keyboard) {
@@ -39,7 +41,7 @@ class World {
          this.level.enemies.forEach ((enemy) => {
                 if(this.character.isColliding(enemy)) {
                     this.character.hit();
-                    this.statusBar.setPercentage(this.character.energy);
+                    this.statusBarHealth.setPercentage(this.character.energy);
                     console.log("Collision with Character", this.character.energy);
                 }
             });
@@ -51,15 +53,19 @@ class World {
         this.ctx.translate(this.camera_x, 0);
         this.addObjectsToMap(this.level.backgroundObject);
 
-        this.ctx.translate(-this.camera_x, 0);
-        // ---- Space for fixed objects ----
-        this.addToMap(this.statusBar);
-        this.ctx.translate(this.camera_x, 0);
-
         this.addObjectsToMap(this.level.clouds);
-        this.addToMap(this.character);  
+        this.addToMap(this.character);
         this.addObjectsToMap(this.level.enemies);
         this.addObjectsToMap(this.throwAbleObject);
+
+        this.ctx.translate(-this.camera_x, 0);
+        // ---- Space for fixed objects ----
+        this.addToMap(this.statusBarHealth);
+        this.addToMap(this.statusBarCoin);
+        this.addToMap(this.stausbarBottle);
+        this.ctx.translate(this.camera_x, 0);
+
+       
 
         this.ctx.translate(-this.camera_x, 0);
         
