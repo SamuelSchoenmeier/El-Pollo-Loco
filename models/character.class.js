@@ -67,6 +67,8 @@ class Character extends MovableObject {
 
     world;
     speed = 5;
+    currentAnimation = null;
+    lastAnimationUpdate = 0;
     
     constructor() {
         super().loadImage('../img_pollo_locco/img/2_character_pepe/2_walk/W-21.png');
@@ -81,6 +83,14 @@ class Character extends MovableObject {
     }
 
     animate() {
+        const animationSpeeds = {
+            death: 180,
+            hurt: 120,
+            jumping: 80,
+            walking: 100,
+            idle: 250
+        };
+
         setInterval(() => {
             if (this.world.keyboard.RIGHT && this.x < this.world.level.level_end_x) {
                 this.otherDirection = false;
@@ -102,19 +112,36 @@ class Character extends MovableObject {
         }, 1000 / 60);
 
         setInterval(() => {
+            let animation;
+            let images;
+
             if (this.isDead()) {
-                this.playAnimation(this.IMAGES_DEATH);
-            } else if(this.isHurt()) {
-                this.playAnimation(this.IMAGES_HURT)
-            } else if(this.isAboveGround()) {
-                this.playAnimation(this.IMAGES_JUMPING);
-            } else if(this.world.keyboard.RIGHT || this.world.keyboard.LEFT) {
-                // walk animation
-                this.playAnimation(this.IMAGES_WALKING);
+                animation = 'death';
+                images = this.IMAGES_DEATH;
+            } else if (this.isHurt()) {
+                animation = 'hurt';
+                images = this.IMAGES_HURT;
+            } else if (this.isAboveGround()) {
+                animation = 'jumping';
+                images = this.IMAGES_JUMPING;
+            } else if (this.world.keyboard.RIGHT || this.world.keyboard.LEFT) {
+                animation = 'walking';
+                images = this.IMAGES_WALKING;
             } else {
-                this.playAnimation(this.IMAGES_IDLE);
+                animation = 'idle';
+                images = this.IMAGES_IDLE;
             }
 
-        } , 50);
+            const now = Date.now();
+            if (animation !== this.currentAnimation) {
+                this.currentAnimation = animation;
+                this.currentImage = 0;
+                this.playAnimation(images);
+                this.lastAnimationUpdate = now;
+            } else if (now - this.lastAnimationUpdate >= animationSpeeds[animation]) {
+                this.playAnimation(images);
+                this.lastAnimationUpdate = now;
+            }
+        }, 10);
     }
 }
