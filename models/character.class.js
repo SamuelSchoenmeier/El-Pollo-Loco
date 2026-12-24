@@ -53,22 +53,23 @@ class Character extends MovableObject {
     ];
 
     IMAGES_LONG_IDLE = [
-        'img_pollo_locco/img/2_character_pepe/1_idle/long_idle/I-11.png',
-        'img_pollo_locco/img/2_character_pepe/1_idle/long_idle/I-12.png',
-        'img_pollo_locco/img/2_character_pepe/1_idle/long_idle/I-13.png',
-        'img_pollo_locco/img/2_character_pepe/1_idle/long_idle/I-14.png',
-        'img_pollo_locco/img/2_character_pepe/1_idle/long_idle/I-15.png',
-        'img_pollo_locco/img/2_character_pepe/1_idle/long_idle/I-16.png',
-        'img_pollo_locco/img/2_character_pepe/1_idle/long_idle/I-17.png',
-        'img_pollo_locco/img/2_character_pepe/1_idle/long_idle/I-18.png',
-        'img_pollo_locco/img/2_character_pepe/1_idle/long_idle/I-19.png',
-        'img_pollo_locco/img/2_character_pepe/1_idle/long_idle/I-20.png'
+        '../img_pollo_locco/img/2_character_pepe/1_idle/long_idle/I-11.png',
+        '../img_pollo_locco/img/2_character_pepe/1_idle/long_idle/I-12.png',
+        '../img_pollo_locco/img/2_character_pepe/1_idle/long_idle/I-13.png',
+        '../img_pollo_locco/img/2_character_pepe/1_idle/long_idle/I-14.png',
+        '../img_pollo_locco/img/2_character_pepe/1_idle/long_idle/I-15.png',
+        '../img_pollo_locco/img/2_character_pepe/1_idle/long_idle/I-16.png',
+        '../img_pollo_locco/img/2_character_pepe/1_idle/long_idle/I-17.png',
+        '../img_pollo_locco/img/2_character_pepe/1_idle/long_idle/I-18.png',
+        '../img_pollo_locco/img/2_character_pepe/1_idle/long_idle/I-19.png',
+        '../img_pollo_locco/img/2_character_pepe/1_idle/long_idle/I-20.png'
     ];
 
     world;
     speed = 5;
     currentAnimation = null;
     lastAnimationUpdate = 0;
+    lastMovementTime = Date.now();
     
     constructor() {
         super().loadImage('../img_pollo_locco/img/2_character_pepe/2_walk/W-21.png');
@@ -88,24 +89,28 @@ class Character extends MovableObject {
             hurt: 120,
             jumping: 80,
             walking: 100,
-            idle: 250
+            idle: 250,
+            long_idle: 250
         };
 
         setInterval(() => {
             if (this.world.keyboard.RIGHT && this.x < this.world.level.level_end_x) {
                 this.otherDirection = false;
                 this.moveRight();
+                this.lastMovementTime = Date.now();
             //    this.walking_sound.play();
             }
 
             if (this.world.keyboard.LEFT && this.x > 0) {
                 this.moveLeft();
+                this.lastMovementTime = Date.now();
                 //    this.walking_sound.play();
                 this.otherDirection = true;
             }            
 
             if(this.world.keyboard.SPACE && !this.isAboveGround()) {
                 this.jump();
+                this.lastMovementTime = Date.now();
             }
 
             this.world.camera_x = -this.x +100;
@@ -114,6 +119,7 @@ class Character extends MovableObject {
         setInterval(() => {
             let animation;
             let images;
+            const now = Date.now();
 
             if (this.isDead()) {
                 animation = 'death';
@@ -124,15 +130,20 @@ class Character extends MovableObject {
             } else if (this.isAboveGround()) {
                 animation = 'jumping';
                 images = this.IMAGES_JUMPING;
-            } else if (this.world.keyboard.RIGHT || this.world.keyboard.LEFT) {
+            } else if (
+                (this.world.keyboard.RIGHT && this.x < this.world.level.level_end_x) ||
+                (this.world.keyboard.LEFT && this.x > 0)
+            ) {
                 animation = 'walking';
                 images = this.IMAGES_WALKING;
+            } else if (now - this.lastMovementTime >= 10000) {
+                animation = 'long_idle';
+                images = this.IMAGES_LONG_IDLE;
             } else {
                 animation = 'idle';
                 images = this.IMAGES_IDLE;
             }
 
-            const now = Date.now();
             if (animation !== this.currentAnimation) {
                 this.currentAnimation = animation;
                 this.currentImage = 0;

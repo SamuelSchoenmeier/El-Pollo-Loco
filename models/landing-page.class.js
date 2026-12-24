@@ -6,6 +6,7 @@ class LandingPage extends DrawAbleObject {
 
     constructor() {
         super();
+        // Wenn alle animationen fertig sind, start screen aktivieren
     //    this.loadImage('img_pollo_locco/img/9_intro_outro_screens/start/startscreen_1.png');
     }
 }
