@@ -108,7 +108,7 @@ class Character extends MovableObject {
                 this.otherDirection = true;
             }            
 
-            if(this.world.keyboard.SPACE && !this.isAboveGround()) {
+            if(this.world.keyboard.SPACE || this.world.keyboard.UP && !this.isAboveGround()) {
                 this.jump();
                 this.lastMovementTime = Date.now();
             }
