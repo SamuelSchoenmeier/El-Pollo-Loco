@@ -18,6 +18,22 @@ h1 {
     font-size: 40px;
 }
 
+.game-container {
+    position: relative;
+    width: 720px;
+    height: 480px;
+}
+
+#landing-page {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    width: 720px;
+    height: 480px;
+    object-fit: cover;
+}
+
 canvas {
+    display: block;
     background-color: black;
 }
