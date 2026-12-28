@@ -1,8 +1,10 @@
 class Character extends MovableObject {
-    height = 250;
-    y = 180;
-    groundY = 180;
+    width = 120;
+    height = 270;
+    y = 160;
+    groundY = 160;
     maxJumpHeight = 200;
+    fallAcceleration = 1.8;
 
     IMAGES_WALKING = [
         '../img_pollo_locco/img/2_character_pepe/2_walk/W-21.png',
@@ -89,7 +91,7 @@ class Character extends MovableObject {
         const animationSpeeds = {
             death: 180,
             hurt: 50,
-            jumping: 125,
+            jumping: 120,
             walking: 100,
             idle: 250,
             long_idle: 250
@@ -149,10 +151,10 @@ class Character extends MovableObject {
             if (animation !== this.currentAnimation) {
                 this.currentAnimation = animation;
                 this.currentImage = 0;
-                this.playAnimation(images);
+                this.playAnimation(images, animation !== 'jumping');
                 this.lastAnimationUpdate = now;
             } else if (now - this.lastAnimationUpdate >= animationSpeeds[animation]) {
-                this.playAnimation(images);
+                this.playAnimation(images, animation !== 'jumping');
                 this.lastAnimationUpdate = now;
             }
         }, 10);

@@ -3,6 +3,7 @@ class MovableObject extends DrawAbleObject {
     otherDirection = false;
     speedY = 0;
     acceleration = 2.5;
+    fallAcceleration = null;
     groundY = 500;
     maxJumpHeight = null;
     jumpStartY = null;
@@ -10,9 +11,11 @@ class MovableObject extends DrawAbleObject {
     lastHit = 0;
 
     applyGravity() {
+        const frameScale = 25 / 60;
+
         setInterval(() => {
             if(this.isAboveGround() || this.speedY > 0) {
-                const nextY = this.y - this.speedY;
+                const nextY = this.y - this.speedY * frameScale;
                 const maxJumpY = this.maxJumpHeight !== null && this.jumpStartY !== null
                     ? this.jumpStartY - this.maxJumpHeight
                     : null;
@@ -20,11 +23,14 @@ class MovableObject extends DrawAbleObject {
                 if (this.speedY > 0 && maxJumpY !== null && nextY < maxJumpY) {
                     this.y = maxJumpY;
                     this.speedY = 0;
-                    this.speedY -= this.acceleration;
                 } else {
                     this.y = nextY;
-                    this.speedY -= this.acceleration;
                 }
+
+                const acceleration = this.speedY > 0 || this.fallAcceleration === null
+                    ? this.acceleration
+                    : this.fallAcceleration;
+                this.speedY -= acceleration * frameScale;
 
                 if (this.y >= this.groundY && this.speedY <= 0) {
                     this.y = this.groundY;
@@ -32,7 +38,7 @@ class MovableObject extends DrawAbleObject {
                     this.jumpStartY = null;
                 }
             }
-        }, 1000 / 25);
+        }, 1000 / 60);
     }
 
     isAboveGround() {
@@ -77,13 +83,14 @@ class MovableObject extends DrawAbleObject {
         this.x -= this.speed;
     }
 
-    playAnimation(images) {
+    playAnimation(images, loop = true) {
         // walk animation
-        let i = this.currentImage % images.length; // let i = 0 % 6;   0, Rest 0
-        // i = 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5
+        let i = loop ? this.currentImage % images.length : Math.min(this.currentImage, images.length - 1);
         let path = images[i];
         this.img = this.imageCache[path];
-        this.currentImage++;
+        if (loop || this.currentImage < images.length - 1) {
+            this.currentImage++;
+        }
     } 
 
     jump() {
