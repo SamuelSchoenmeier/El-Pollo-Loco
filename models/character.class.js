@@ -1,6 +1,8 @@
 class Character extends MovableObject {
     height = 250;
-    y = 80;
+    y = 180;
+    groundY = 180;
+    maxJumpHeight = 200;
 
     IMAGES_WALKING = [
         '../img_pollo_locco/img/2_character_pepe/2_walk/W-21.png',
@@ -86,8 +88,8 @@ class Character extends MovableObject {
     animate() {
         const animationSpeeds = {
             death: 180,
-            hurt: 120,
-            jumping: 80,
+            hurt: 50,
+            jumping: 125,
             walking: 100,
             idle: 250,
             long_idle: 250
@@ -108,7 +110,7 @@ class Character extends MovableObject {
                 this.otherDirection = true;
             }            
 
-            if(this.world.keyboard.SPACE || this.world.keyboard.UP && !this.isAboveGround()) {
+            if((this.world.keyboard.SPACE || this.world.keyboard.UP) && !this.isAboveGround()) {
                 this.jump();
                 this.lastMovementTime = Date.now();
             }

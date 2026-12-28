@@ -3,14 +3,34 @@ class MovableObject extends DrawAbleObject {
     otherDirection = false;
     speedY = 0;
     acceleration = 2.5;
+    groundY = 500;
+    maxJumpHeight = null;
+    jumpStartY = null;
     energy = 100;
     lastHit = 0;
 
     applyGravity() {
         setInterval(() => {
             if(this.isAboveGround() || this.speedY > 0) {
-                this.y -= this.speedY;
-                this.speedY -= this.acceleration;
+                const nextY = this.y - this.speedY;
+                const maxJumpY = this.maxJumpHeight !== null && this.jumpStartY !== null
+                    ? this.jumpStartY - this.maxJumpHeight
+                    : null;
+
+                if (this.speedY > 0 && maxJumpY !== null && nextY < maxJumpY) {
+                    this.y = maxJumpY;
+                    this.speedY = 0;
+                    this.speedY -= this.acceleration;
+                } else {
+                    this.y = nextY;
+                    this.speedY -= this.acceleration;
+                }
+
+                if (this.y >= this.groundY && this.speedY <= 0) {
+                    this.y = this.groundY;
+                    this.speedY = 0;
+                    this.jumpStartY = null;
+                }
             }
         }, 1000 / 25);
     }
@@ -19,7 +39,7 @@ class MovableObject extends DrawAbleObject {
         if(this instanceof ThrowAbleObject) { // Throwable object should always fall
             return true;
         } else {
-            return this.y < 180;
+            return this.y < this.groundY;
         }
     }
 
@@ -67,6 +87,9 @@ class MovableObject extends DrawAbleObject {
     } 
 
     jump() {
-        this.speedY = 30;
+        if (!this.isAboveGround()) {
+            this.jumpStartY = this.y;
+            this.speedY = 30;
+        }
     }
 }
