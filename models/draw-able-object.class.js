@@ -17,7 +17,7 @@ class DrawAbleObject {
     }
 
     drawFrame(ctx) {
-        if(this instanceof Character || this instanceof Chicken || this instanceof Endboss){
+        if(this instanceof Character || this instanceof Chicken || this instanceof Endboss || this instanceof  Bottles){
             ctx.beginPath();
             ctx.lineWidth = '2';
             ctx.strokeStyle = 'green';

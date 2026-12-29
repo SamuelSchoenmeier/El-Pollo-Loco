@@ -7,7 +7,7 @@ class World {
     camera_x = 0;
     statusBarHealth = new StatusBar();
     statusBarCoin = new StatusBar('coin');
-    stausbarBottle = new StatusBar('bottle');
+    statusBarBottle = new StatusBar('bottle');
     throwAbleObject = [];
     bottles = [];
 
@@ -26,9 +26,9 @@ class World {
         const endboss = this.level.enemies.find(enemy => enemy instanceof Endboss);
         const minX = 600;
         const maxX = endboss.x - 400;
-        const sectionWidth = (maxX - minX) / 7;
+        const sectionWidth = (maxX - minX) / 5;
 
-        for (let i = 0; i < 7; i++) {
+        for (let i = 0; i < 5; i++) {
             const sectionMinX = minX + i * sectionWidth;
             const sectionMaxX = sectionMinX + sectionWidth;
             const x = Math.floor(sectionMinX + Math.random() * (sectionMaxX - sectionMinX));
@@ -55,9 +55,10 @@ class World {
     }
 
     checkThrowObjects() {
-        if(this.keyboard.D) {
+        if (this.keyboard.D && this.statusBarBottle.percentage >= 20) {
             let bottle = new ThrowAbleObject(this.character.x +100, this.character.y + 100);
             this.throwAbleObject.push(bottle);
+            this.statusBarBottle.setPercentage(this.statusBarBottle.percentage - 20);
         }
     }
 
@@ -69,6 +70,16 @@ class World {
                     console.log("Collision with Character", this.character.energy);
                 }
             });
+
+        for (let i = this.bottles.length - 1; i >= 0; i--) {
+            const bottle = this.bottles[i];
+            if (this.character.isColliding(bottle)) {
+                this.statusBarBottle.setPercentage(
+                    Math.min(this.statusBarBottle.percentage + 20, 100)
+                );
+                this.bottles.splice(i, 1);
+            }
+        }
     }
 
     draw() {
@@ -87,7 +98,7 @@ class World {
         // ---- Space for fixed objects ----
         this.addToMap(this.statusBarHealth);
         this.addToMap(this.statusBarCoin);
-        this.addToMap(this.stausbarBottle);
+        this.addToMap(this.statusBarBottle);
         this.ctx.translate(this.camera_x, 0);
 
        
