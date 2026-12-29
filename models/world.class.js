@@ -9,15 +9,38 @@ class World {
     statusBarCoin = new StatusBar('coin');
     stausbarBottle = new StatusBar('bottle');
     throwAbleObject = [];
-    bottle = new Bottles;
+    bottles = [];
 
     constructor(canvas, keyboard) {
         this.ctx = canvas.getContext("2d");
         this.canvas = canvas;
         this.keyboard = keyboard;
+        this.bottles = this.createBottles();
         this.draw();
         this.setWorld();
         this.run();
+    }
+
+    createBottles() {
+        const bottles = [];
+        const endboss = this.level.enemies.find(enemy => enemy instanceof Endboss);
+        const minX = 600;
+        const maxX = endboss.x - 400;
+        const sectionWidth = (maxX - minX) / 7;
+
+        for (let i = 0; i < 7; i++) {
+            const sectionMinX = minX + i * sectionWidth;
+            const sectionMaxX = sectionMinX + sectionWidth;
+            const x = Math.floor(sectionMinX + Math.random() * (sectionMaxX - sectionMinX));
+            bottles.push(new Bottles(x, 350));
+        }
+
+
+        // Test Flasche
+        //bottles.push(new Bottles(maxX, 350));
+        //bottles.push(new Bottles(minX, 350));
+
+        return bottles;
     }
 
     setWorld() {
@@ -57,7 +80,7 @@ class World {
         this.addObjectsToMap(this.level.clouds);
         this.addToMap(this.character);
         this.addObjectsToMap(this.level.enemies);
-        this.addToMap(this.bottle);
+        this.addObjectsToMap(this.bottles);
         this.addObjectsToMap(this.throwAbleObject);
         
         this.ctx.translate(-this.camera_x, 0);

@@ -1,6 +1,6 @@
 class Bottles extends MovableObject {
-    width = 50;
-    height = 50;
+    width = 80;
+    height = 80;
 
     IMAGE_BOTTLE_ON_GROUND = [
         'img_pollo_locco/img/6_salsa_bottle/1_salsa_bottle_on_ground.png',
