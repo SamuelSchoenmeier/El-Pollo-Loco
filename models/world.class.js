@@ -9,6 +9,7 @@ class World {
     statusBarCoin = new StatusBar('coin');
     stausbarBottle = new StatusBar('bottle');
     throwAbleObject = [];
+    bottle = new Bottles;
 
     constructor(canvas, keyboard) {
         this.ctx = canvas.getContext("2d");
@@ -56,8 +57,9 @@ class World {
         this.addObjectsToMap(this.level.clouds);
         this.addToMap(this.character);
         this.addObjectsToMap(this.level.enemies);
+        this.addToMap(this.bottle);
         this.addObjectsToMap(this.throwAbleObject);
-
+        
         this.ctx.translate(-this.camera_x, 0);
         // ---- Space for fixed objects ----
         this.addToMap(this.statusBarHealth);
