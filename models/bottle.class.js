@@ -9,7 +9,7 @@ class Bottles extends MovableObject {
 
     constructor(x, y) {
         super();
-        const imagePath = this.IMAGE_BOTTLE_ON_GROUND[
+        let imagePath = this.IMAGE_BOTTLE_ON_GROUND[
             Math.floor(Math.random() * this.IMAGE_BOTTLE_ON_GROUND.length)
         ];
         this.loadImage(imagePath);

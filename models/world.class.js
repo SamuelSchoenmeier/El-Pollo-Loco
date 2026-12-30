@@ -10,12 +10,14 @@ class World {
     statusBarBottle = new StatusBar('bottle');
     throwAbleObject = [];
     bottles = [];
+    coins = [];
 
     constructor(canvas, keyboard) {
         this.ctx = canvas.getContext("2d");
         this.canvas = canvas;
         this.keyboard = keyboard;
         this.bottles = this.createBottles();
+        this.coins = this.createCoins();
         this.draw();
         this.setWorld();
         this.run();
@@ -41,6 +43,26 @@ class World {
         //bottles.push(new Bottles(minX, 350));
 
         return bottles;
+    }
+
+    createCoins() {
+        const coins = [];
+        const endboss = this.level.enemies.find(enemy => enemy instanceof Endboss);
+        const minX = 600;
+        const maxX = endboss.x - 400;
+        const sectionWidth = (maxX - minX) / 5;
+        const minY = 50;
+        const maxY = 350;
+
+        for (let i = 0; i < 5; i++) {
+            const sectionMinX = minX + i * sectionWidth;
+            const sectionMaxX = sectionMinX + sectionWidth;
+            const x = Math.floor(sectionMinX + Math.random() * (sectionMaxX - sectionMinX));
+            const y = Math.floor(minY + Math.random() * (maxY - minY + 1));
+            coins.push(new Coins(x, y));
+        }
+
+        return coins;
     }
 
     setWorld() {
@@ -80,6 +102,16 @@ class World {
                 this.bottles.splice(i, 1);
             }
         }
+
+        for (let i = this.coins.length - 1; i >= 0; i--) {
+            const coin = this.coins[i];
+            if (this.character.isColliding(coin)) {
+                this.statusBarCoin.setPercentage(
+                    Math.min(this.statusBarCoin.percentage + 20, 100)
+                );
+                this.coins.splice(i, 1);
+            }
+        }
     }
 
     draw() {
@@ -92,6 +124,7 @@ class World {
         this.addToMap(this.character);
         this.addObjectsToMap(this.level.enemies);
         this.addObjectsToMap(this.bottles);
+        this.addObjectsToMap(this.coins);
         this.addObjectsToMap(this.throwAbleObject);
         
         this.ctx.translate(-this.camera_x, 0);

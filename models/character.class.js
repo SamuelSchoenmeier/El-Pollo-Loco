@@ -5,6 +5,12 @@ class Character extends MovableObject {
     groundY = 160;
     maxJumpHeight = 200;
     fallAcceleration = 1.8;
+    offset = {
+        top: 100,
+        left: 20,
+        right: 20,
+        bottom: 10
+    };
 
     IMAGES_WALKING = [
         '../img_pollo_locco/img/2_character_pepe/2_walk/W-21.png',
