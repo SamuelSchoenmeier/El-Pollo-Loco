@@ -1,6 +1,12 @@
 class Coins extends MovableObject {
     width = 80;
     height = 80;
+    offset = {
+        top: 10,
+        left: 10,
+        right: 10,
+        bottom: 10
+    };
 
     IMAGE_COINS = [
         'img_pollo_locco/img/8_coin/coin_1.png',
