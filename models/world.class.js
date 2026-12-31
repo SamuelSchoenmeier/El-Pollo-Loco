@@ -78,7 +78,7 @@ class World {
 
     checkThrowObjects() {
         if (this.keyboard.D && this.statusBarBottle.percentage >= 20) {
-            let bottle = new ThrowAbleObject(this.character.x +100, this.character.y + 100);
+            let bottle = new ThrowAbleObject(this.character.x + 60, this.character.y + 100);
             this.throwAbleObject.push(bottle);
             this.statusBarBottle.setPercentage(this.statusBarBottle.percentage - 20);
         }
