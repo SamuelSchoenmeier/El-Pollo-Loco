@@ -93,6 +93,19 @@ class World {
                 }
             });
 
+        this.throwAbleObject.forEach((bottle) => {
+            if (bottle.isSplashed) {
+                return;
+            }
+
+            const hitEnemy = this.level.enemies.some((enemy) => bottle.isColliding(enemy));
+            if (hitEnemy) {
+                bottle.splash();
+            }
+        });
+
+        this.throwAbleObject = this.throwAbleObject.filter((bottle) => !bottle.finished);
+
         for (let i = this.bottles.length - 1; i >= 0; i--) {
             const bottle = this.bottles[i];
             if (this.character.isColliding(bottle)) {

@@ -20,6 +20,10 @@ class MovableObject extends DrawAbleObject {
         const frameScale = 25 / 60;
 
         setInterval(() => {
+            if (this.isSplashed) {
+                return;
+            }
+
             if(this.isAboveGround() || this.speedY > 0) {
                 const nextY = this.y - this.speedY * frameScale;
                 const maxJumpY = this.maxJumpHeight !== null && this.jumpStartY !== null
@@ -42,6 +46,9 @@ class MovableObject extends DrawAbleObject {
                     this.y = this.groundY;
                     this.speedY = 0;
                     this.jumpStartY = null;
+                    if (this instanceof ThrowAbleObject) {
+                        this.splash();
+                    }
                 }
             }
         }, 1000 / 60);
